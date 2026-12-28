@@ -282,7 +282,7 @@ if (!doNotTrack) {
             </svg>
         </a>
     </span>
-    <span class="footer-custom__note">Feito com ❤️ · 2023 - 2026</span>
+    <span class="footer-custom__note">Feito com ❤️ · 2026</span>
 </div>
 
 <style>
@@ -328,6 +328,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { threshold: 0.5 });
     marks.forEach(function(mark) { observer.observe(mark); });
 });
+
+document.getElementById("top-link")?.addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 </script>
 
 <script>
