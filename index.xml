@@ -1,1 +1,57 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>DevUp</title><link>https://israelfm.github.io/</link><description>Recent content on DevUp</description><generator>Hugo -- gohugo.io</generator><language>pt</language><lastBuildDate>Thu, 24 Dec 2026 19:28:00 -0300</lastBuildDate><atom:link href="https://israelfm.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>NestJS: o que ele resolve e onde ele pesa</title><link>https://israelfm.github.io/posts/nestjs-intro/</link><pubDate>Thu, 24 Dec 2026 19:28:00 -0300</pubDate><guid>https://israelfm.github.io/posts/nestjs-intro/</guid><description>Notas de campo sobre arquitetura opinada em NestJS, injeção de dependência, módulos e os trade-offs reais em produção.</description></item><item><title>Serviços de mensageria: introdução ao conceito</title><link>https://israelfm.github.io/posts/messaging-systems-intro/</link><pubDate>Sat, 21 Jan 2023 14:30:00 +0000</pubDate><guid>https://israelfm.github.io/posts/messaging-systems-intro/</guid><description>Notas sobre desacoplamento, AMQP, pub-sub e trade-offs entre RabbitMQ e Kafka em sistemas distribuídos.</description></item><item><title>Docker: o que ficou do primeiro contato</title><link>https://israelfm.github.io/posts/docker-basics/</link><pubDate>Tue, 15 Nov 2022 22:51:31 -0300</pubDate><guid>https://israelfm.github.io/posts/docker-basics/</guid><description>Notas de campo sobre isolamento local, imagens e onde o Docker realmente encaixa.</description></item><item><title>Tags</title><link>https://israelfm.github.io/tags/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://israelfm.github.io/tags/</guid><description>tags</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>DevUp</title>
+    <link>https://israelfm.github.io/</link>
+    <description>Recent content on DevUp</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>pt</language>
+    <lastBuildDate>Sun, 27 Dec 2026 19:32:00 -0300</lastBuildDate><atom:link href="https://israelfm.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Observabilidade mínima em APIs e tarefas agendadas: logs, correlação e limites de tempo</title>
+      <link>https://israelfm.github.io/posts/minimal-observability-apis-workers/</link>
+      <pubDate>Sun, 27 Dec 2026 19:32:00 -0300</pubDate>
+      
+      <guid>https://israelfm.github.io/posts/minimal-observability-apis-workers/</guid>
+      <description>Notas sobre identificador de correlação, limites de tempo, contrapressão e registros úteis para investigar incidentes sem ruído.</description>
+    </item>
+    
+    <item>
+      <title>NestJS: o que ele resolve e onde ele pesa</title>
+      <link>https://israelfm.github.io/posts/nestjs-intro/</link>
+      <pubDate>Thu, 24 Dec 2026 19:28:00 -0300</pubDate>
+      
+      <guid>https://israelfm.github.io/posts/nestjs-intro/</guid>
+      <description>Notas de campo sobre arquitetura opinada em NestJS, injeção de dependência, módulos e os trade-offs reais em produção.</description>
+    </item>
+    
+    <item>
+      <title>Serviços de mensageria: introdução ao conceito</title>
+      <link>https://israelfm.github.io/posts/messaging-systems-intro/</link>
+      <pubDate>Sat, 21 Jan 2023 14:30:00 +0000</pubDate>
+      
+      <guid>https://israelfm.github.io/posts/messaging-systems-intro/</guid>
+      <description>Notas sobre desacoplamento, AMQP, pub-sub e trade-offs entre RabbitMQ e Kafka em sistemas distribuídos.</description>
+    </item>
+    
+    <item>
+      <title>Docker: o que ficou do primeiro contato</title>
+      <link>https://israelfm.github.io/posts/docker-basics/</link>
+      <pubDate>Tue, 15 Nov 2022 22:51:31 -0300</pubDate>
+      
+      <guid>https://israelfm.github.io/posts/docker-basics/</guid>
+      <description>Notas de campo sobre isolamento local, imagens e onde o Docker realmente encaixa.</description>
+    </item>
+    
+    
+    <item>
+      <title>Tags</title>
+      <link>https://israelfm.github.io/tags/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://israelfm.github.io/tags/</guid>
+      <description>tags</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,6 +1,290 @@
-<!doctype html><html lang=pt dir=auto><head><meta charset=utf-8><meta http-equiv=x-ua-compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>container | DevUp</title><meta name=keywords content><meta name=description content="Bloco de notas de um dev backend: Docker, mensageria, sistemas distribuidos e aprendizados do dia a dia."><meta name=author content="Israel"><link rel=canonical href=https://israelfm.github.io/tags/container/><meta name=google-site-verification content="G-55XXDQPS8F"><link crossorigin=anonymous href=/assets/css/stylesheet.bccfefac377bc340f06c260aed1bddf49a4354816d7c570d6aac75a997986c95.css integrity="sha256-vM/vrDd7w0DwbCYK7Rvd9JpDVIFtfFcNaqx1qZeYbJU=" rel="preload stylesheet" as=style><link rel=icon href=https://israelfm.github.io/assets/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://israelfm.github.io/assets/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://israelfm.github.io/assets/favicon-32x32.png><link rel=apple-touch-icon href=https://israelfm.github.io/assets/apple-icon-precomposed.png><link rel=mask-icon href=https://israelfm.github.io/assets/apple-icon-precomposed.png><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate type=application/rss+xml href=https://israelfm.github.io/tags/container/index.xml><noscript><style>#theme-toggle,.top-link{display:none}</style><style>@media(prefers-color-scheme:dark){:root{--theme:rgb(29, 30, 32);--entry:rgb(46, 46, 51);--primary:rgb(218, 218, 219);--secondary:rgb(155, 156, 157);--tertiary:rgb(65, 66, 68);--content:rgb(196, 196, 197);--hljs-bg:rgb(46, 46, 51);--code-bg:rgb(55, 56, 62);--border:rgb(51, 51, 51)}.list{background:var(--theme)}.list:not(.dark)::-webkit-scrollbar-track{background:0 0}.list:not(.dark)::-webkit-scrollbar-thumb{border-color:var(--theme)}}</style></noscript><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&amp;display=swap" rel=stylesheet><style>body,h1,h2,h3,h4,h5,h6,.entry-content{font-family:nunito,-apple-system,BlinkMacSystemFont,segoe ui,Roboto,sans-serif}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-55XXDQPS8F"></script>
-<script>var doNotTrack=!1;if(!doNotTrack){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-55XXDQPS8F",{anonymize_ip:!1})}</script><meta property="og:title" content="container"><meta property="og:description" content="Bloco de notas de um dev backend: Docker, mensageria, sistemas distribuidos e aprendizados do dia a dia."><meta property="og:type" content="website"><meta property="og:url" content="https://israelfm.github.io/tags/container/"><meta name=twitter:card content="summary"><meta name=twitter:title content="container"><meta name=twitter:description content="Bloco de notas de um dev backend: Docker, mensageria, sistemas distribuidos e aprendizados do dia a dia."></head><body class=list id=top><script>localStorage.getItem("pref-theme")==="dark"?document.body.classList.add("dark"):localStorage.getItem("pref-theme")==="light"?document.body.classList.remove("dark"):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.body.classList.add("dark")</script><header class=header><nav class=nav><div class=logo><a href=https://israelfm.github.io/ accesskey=h title="DevUp (Alt + H)">DevUp</a><div class=logo-switches><button id=theme-toggle accesskey=t title="(Alt + T)"><svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg><svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button></div></div><ul id=menu><li><a href=https://israelfm.github.io/search title="Pesquisa (Alt + /)" accesskey=/><span>Pesquisa</span></a></li><li><a href=https://israelfm.github.io/tags title=Tags><span>Tags</span></a></li></ul></nav></header><main class=main><header class=page-header><div class=breadcrumbs><a href=https://israelfm.github.io/>Home</a>&nbsp;»&nbsp;<a href=https://israelfm.github.io/tags/>Tags</a></div><h1>container</h1></header><article class="post-entry tag-entry"><figure class=entry-cover><img loading=lazy src=https://israelfm.github.io/posts/images/docker-basics-cover.jpeg alt=Docker></figure><header class=entry-header><h2>Docker: o que ficou do primeiro contato</h2></header><div class=entry-content><p>Instalar banco, broker e runtime direto na máquina vira entulho rápido. Você sobe um Postgres para testar um serviço, depois um Redis para outro, dois meses depois ninguém lembra o que está rodando em background nem por que a porta conflita.
-Em equipe, o estrago é pior. Cada dev tem uma versão de lib, um pacote global esquecido ou outro SO, e o clássico “na minha máquina funciona” aparece exatamente na hora de reproduzir um bug de integração....</p></div><footer class=entry-footer><span title='2022-11-15 22:51:31 -0300 -0300'>terça-feira, 15 de novembro, 2022</span>&nbsp;·&nbsp;2 minutos&nbsp;·&nbsp;Israel</footer><a class=entry-link aria-label="post link to Docker: o que ficou do primeiro contato" href=https://israelfm.github.io/posts/docker-basics/></a></article></main><footer class=footer><span>&copy; 2026 <a href=https://israelfm.github.io/>DevUp</a></span>
-<span>Powered by
-<a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &
-        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top aria-label="go to top" title="Go to Top (Alt + G)" class=top-link id=top-link accesskey=g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentcolor"><path d="M12 6H0l6-6z"/></svg></a><script>let menu=document.getElementById("menu");menu&&(menu.scrollLeft=localStorage.getItem("menu-scroll-position"),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}),document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script><script>var mybutton=document.getElementById("top-link");window.onscroll=function(){document.body.scrollTop>800||document.documentElement.scrollTop>800?(mybutton.style.visibility="visible",mybutton.style.opacity="1"):(mybutton.style.visibility="hidden",mybutton.style.opacity="0")}</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{document.body.className.includes("dark")?(document.body.classList.remove("dark"),localStorage.setItem("pref-theme","light")):(document.body.classList.add("dark"),localStorage.setItem("pref-theme","dark"))})</script></body></html>
+<!DOCTYPE html>
+<html lang="pt" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>container | DevUp</title>
+<meta name="keywords" content="">
+<meta name="description" content="Bloco de notas de um dev backend: Docker, mensageria, sistemas distribuidos e aprendizados do dia a dia.">
+<meta name="author" content="Israel">
+<link rel="canonical" href="https://israelfm.github.io/tags/container/">
+<meta name="google-site-verification" content="G-55XXDQPS8F">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.87120a3691b19265e39aaf396304986ded10e93f28d7287341cf22faad8655fb.css" integrity="sha256-hxIKNpGxkmXjmq85YwSYbe0Q6T8o1yhzQc8i&#43;q2GVfs=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://israelfm.github.io/assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://israelfm.github.io/assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://israelfm.github.io/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://israelfm.github.io/assets/apple-icon-precomposed.png">
+<link rel="mask-icon" href="https://israelfm.github.io/assets/apple-icon-precomposed.png">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://israelfm.github.io/tags/container/index.xml">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, .entry-content {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-55XXDQPS8F"></script>
+<script>
+var doNotTrack = false;
+if (!doNotTrack) {
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-55XXDQPS8F', { 'anonymize_ip': false });
+}
+</script>
+<meta property="og:title" content="container" />
+<meta property="og:description" content="Bloco de notas de um dev backend: Docker, mensageria, sistemas distribuidos e aprendizados do dia a dia." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://israelfm.github.io/tags/container/" />
+
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="container"/>
+<meta name="twitter:description" content="Bloco de notas de um dev backend: Docker, mensageria, sistemas distribuidos e aprendizados do dia a dia."/>
+
+</head>
+
+<body class="list" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://israelfm.github.io" accesskey="h" title="DevUp (Alt + H)">DevUp</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://israelfm.github.io/search" title="Pesquisa (Alt &#43; /)" accesskey=/>
+                    <span>Pesquisa</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://israelfm.github.io/tags" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><div class="breadcrumbs"><a href="https://israelfm.github.io">Home</a>&nbsp;»&nbsp;<a href="https://israelfm.github.io/tags/">Tags</a></div>
+  <h1>
+    container
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover"><img loading="lazy" src="https://israelfm.github.io/posts/images/docker-basics-cover.jpeg" alt="Docker">
+</figure>
+  <header class="entry-header">
+    <h2>Docker: o que ficou do primeiro contato
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Instalar banco, broker e runtime direto na máquina vira entulho rápido. Você sobe um Postgres para testar um serviço, depois um Redis para outro, dois meses depois ninguém lembra o que está rodando em background nem por que a porta conflita.
+Em equipe, o estrago é pior. Cada dev tem uma versão de lib, um pacote global esquecido ou outro SO, e o clássico “na minha máquina funciona” aparece exatamente na hora de reproduzir um bug de integração....</p>
+  </div>
+  <footer class="entry-footer"><span title='2022-11-15 22:51:31 -0300 -0300'>terça-feira, 15 de novembro, 2022</span>&nbsp;·&nbsp;2 minutos&nbsp;·&nbsp;Israel</footer>
+  <a class="entry-link" aria-label="post link to Docker: o que ficou do primeiro contato" href="https://israelfm.github.io/posts/docker-basics/"></a>
+</article>
+    </main>
+    
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><div class="footer-custom">
+    <span class="footer-custom__links">
+        <a href="https://github.com/IsraelFM" rel="noopener noreferrer" target="_blank" title="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/israel-ferreira-de-moraes/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+            </svg>
+        </a>
+        <a href="https://israelfm.github.io/index.xml" rel="noopener" target="_blank" title="RSS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+            </svg>
+        </a>
+    </span>
+    <span class="footer-custom__note">Feito com ❤️ · 2023 - 2026</span>
+</div>
+
+<style>
+    .footer-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        border-top: 1px solid var(--border);
+    }
+    .footer-custom__links {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    .footer-custom__links a {
+        color: var(--secondary);
+        transition: color 0.2s;
+    }
+    .footer-custom__links a:hover {
+        color: var(--primary);
+    }
+    .footer-custom__note {
+        font-size: 0.75rem;
+        color: var(--secondary);
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var marks = document.querySelectorAll('mark');
+    if (!marks.length) return;
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('highlighted');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    marks.forEach(function(mark) { observer.observe(mark); });
+});
+</script>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
